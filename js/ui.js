@@ -60,7 +60,7 @@ export class UIRenderer {
             <!-- Officer Cap -->
             <path d="M 24 24 L 56 24 L 50 16 L 30 16 Z" fill="#1b242e"/>
             <rect x="22" y="24" width="36" height="4" rx="2" fill="#d4af37"/>
-            <path d="M 20 70 C 20 52, 30 48, 40 48 C 60 52, 60 70 Z" fill="#1b242e"/>
+            <path d="M 20 70 C 20 52, 30 48, 40 48 C 50 48, 60 52, 60 70 Z" fill="#1b242e"/>
             <!-- Badge -->
             <polygon points="40,54 43,58 40,62 37,58" fill="#d4af37"/>
           </svg>
@@ -182,7 +182,8 @@ export class UIRenderer {
       startBtnText.innerHTML = `${i18n.t("btnEnterInvestigation")}`;
     }
 
-    document.getElementById("modalCaseTag").textContent = `CASE #${caseData.id} — ${caseData.stars}`;
+    const caseLabel = i18n.getLang() === "id" ? "KASUS" : "CASE";
+    document.getElementById("modalCaseTag").textContent = `${caseLabel} #${caseData.id} — ${caseData.stars}`;
     document.getElementById("modalCaseTitle").textContent = caseData.title;
     document.getElementById("modalCaseDate").textContent = caseData.date;
     document.getElementById("modalCaseVictim").textContent = caseData.victim;
@@ -400,12 +401,14 @@ export class UIRenderer {
     modal.querySelector(".victory-records-card h3").textContent = i18n.t("archiveTitle");
     modal.querySelector(".victory-quote").textContent = i18n.t("victoryQuote");
     
-    const playAgainBtn = document.getElementById("playAgainBtn");
-    if (playAgainBtn) playAgainBtn.textContent = i18n.t("btnPlayAgain");
+    const rawPlayAgainBtn = document.getElementById("playAgainBtn");
 
     modal.classList.add("modal-active");
 
-    if (playAgainBtn) {
+    if (rawPlayAgainBtn) {
+      const playAgainBtn = rawPlayAgainBtn.cloneNode(true);
+      playAgainBtn.textContent = i18n.t("btnPlayAgain");
+      rawPlayAgainBtn.replaceWith(playAgainBtn);
       playAgainBtn.addEventListener("click", () => {
         modal.classList.remove("modal-active");
         if (onPlayAgain) onPlayAgain();
